@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.3
+
+- Fixed Dependabot security alerts for `setuptools` by bumping it to 84.2.1 in `python/uv.lock`.
+- Bumped Python dependencies: `aiohttp` 3.14.5, `pydantic` 2.14.4, `requests` 2.34.2, `typing-extensions` 4.16.0, `tzdata` 2026.6 and `deprecated` 3.0.1.
+- Bumped Go dependency `github.com/pires/go-proxyproto` to 0.16.0; the Go module now requires Go 1.26.9 or newer.
+- Bumped Dart dev dependency `lints` to 6.1.0 and updated tests for its new rules.
+
 ## 3.3.2
 
 - Bumped Python dependencies in `python/uv.lock`: `aiohttp` 3.14.4, `cryptography` 50.0.0, `urllib3` 2.8.0, `multidict` 6.9.1, `idna` 3.15 and `certifi` 2026.10.18.
