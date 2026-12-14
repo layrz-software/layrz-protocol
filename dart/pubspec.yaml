@@ -1,6 +1,6 @@
 name: layrz_protocol
 description: Layrz Link Protocol
-version: "3.3.2"
+version: "3.3.3"
 repository: https://github.com/goldenm-software/layrz-protocol
 
 environment:
@@ -14,5 +14,5 @@ dependencies:
 
 dev_dependencies:
   test: ^1.25.0
-  lints: ^5.0.0
+  lints: ">=5.0.0 <7.0.0"
   mocktail: ^1.0.4

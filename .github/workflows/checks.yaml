@@ -14,7 +14,7 @@ jobs:
   lint-python:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: layrz-software/layrz-actions/.github/actions/check-python@v1
         id: check-python
@@ -28,7 +28,7 @@ jobs:
   lint-dart:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: layrz-software/layrz-actions/.github/actions/check-dart@v1
         id: check-dart
@@ -42,19 +42,19 @@ jobs:
   lint-go:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: layrz-software/layrz-actions/.github/actions/check-go@v1
         id: check-go
         with:
           working-directory: ./go
-          go-version: '1.26.2'
+          go-version: '1.26.9'
           run-tests: true
           artifact-name: 'go-coverage-${{ github.run_id }}'
 
   lint-cpp:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: layrz-software/layrz-actions/.github/actions/check-cpp@v1
         id: check-cpp
@@ -119,7 +119,7 @@ jobs:
   changelog:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
 
       - uses: layrz-software/layrz-actions/.github/actions/changelog@v1
