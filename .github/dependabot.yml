@@ -1,0 +1,59 @@
+# Dependabot configuration.
+# All updates target the `development` branch (development -> main release flow).
+# Minor and patch updates are batched into one PR per ecosystem; majors stay individual.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /python
+    target-branch: development
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      python-deps:
+        update-types: [minor, patch]
+
+  - package-ecosystem: pub
+    directory: /dart
+    target-branch: development
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      dart-deps:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gomod
+    directory: /go
+    target-branch: development
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      go-deps:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gomod
+    directory: /go/examples
+    target-branch: development
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      go-examples-deps:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      actions-deps:
+        update-types: [minor, patch]
