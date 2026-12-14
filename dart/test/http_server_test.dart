@@ -87,28 +87,28 @@ void main() {
   group('HttpServer', () {
     test('Construction validation: port 0 throws ArgumentError', () {
       expect(
-        () => HttpServer(HttpConfig(port: 0, onNewPacket: (_, __) => null)),
+        () => HttpServer(HttpConfig(port: 0, onNewPacket: (_, _) => null)),
         throwsA(isA<ArgumentError>()),
       );
     });
 
     test('Construction validation: port -1 throws ArgumentError', () {
       expect(
-        () => HttpServer(HttpConfig(port: -1, onNewPacket: (_, __) => null)),
+        () => HttpServer(HttpConfig(port: -1, onNewPacket: (_, _) => null)),
         throwsA(isA<ArgumentError>()),
       );
     });
 
     test('Construction validation: port 65535 throws ArgumentError', () {
       expect(
-        () => HttpServer(HttpConfig(port: 65535, onNewPacket: (_, __) => null)),
+        () => HttpServer(HttpConfig(port: 65535, onNewPacket: (_, _) => null)),
         throwsA(isA<ArgumentError>()),
       );
     });
 
     test('Construction validation: port 70000 throws ArgumentError', () {
       expect(
-        () => HttpServer(HttpConfig(port: 70000, onNewPacket: (_, __) => null)),
+        () => HttpServer(HttpConfig(port: 70000, onNewPacket: (_, _) => null)),
         throwsA(isA<ArgumentError>()),
       );
     });
@@ -154,7 +154,7 @@ void main() {
       final server = HttpServer(
         HttpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
+          onNewPacket: (_, _) => null,
         ),
       );
 
@@ -177,7 +177,7 @@ void main() {
       final server = HttpServer(
         HttpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
+          onNewPacket: (_, _) => null,
         ),
       );
 
@@ -201,8 +201,8 @@ void main() {
       final server = HttpServer(
         HttpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
-          onAuthenticate: (_, __, ___) async => false,
+          onNewPacket: (_, _) => null,
+          onAuthenticate: (_, _, _) async => false,
         ),
       );
 
@@ -226,7 +226,7 @@ void main() {
       final server = HttpServer(
         HttpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
+          onNewPacket: (_, _) => null,
         ),
       );
 
@@ -250,8 +250,8 @@ void main() {
       final server = HttpServer(
         HttpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
-          onDecodeError: (_, __, ___) {
+          onNewPacket: (_, _) => null,
+          onDecodeError: (_, _, _) {
             decodeErrorCalled = true;
           },
         ),
@@ -278,7 +278,7 @@ void main() {
       final server = HttpServer(
         HttpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
+          onNewPacket: (_, _) => null,
         ),
       );
 
@@ -301,8 +301,8 @@ void main() {
       final server = HttpServer(
         HttpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
-          onPullCommands: (_, __, ___) async => AsPacket(),
+          onNewPacket: (_, _) => null,
+          onPullCommands: (_, _, _) async => AsPacket(),
         ),
       );
 
@@ -327,7 +327,7 @@ void main() {
       final server = HttpServer(
         HttpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
+          onNewPacket: (_, _) => null,
         ),
       );
 

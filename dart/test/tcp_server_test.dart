@@ -17,28 +17,28 @@ void main() {
   group('TcpServer', () {
     test('Construction validation: port 0 throws ArgumentError', () {
       expect(
-        () => TcpServer(TcpConfig(port: 0, onNewPacket: (_, __) => null)),
+        () => TcpServer(TcpConfig(port: 0, onNewPacket: (_, _) => null)),
         throwsA(isA<ArgumentError>()),
       );
     });
 
     test('Construction validation: port -1 throws ArgumentError', () {
       expect(
-        () => TcpServer(TcpConfig(port: -1, onNewPacket: (_, __) => null)),
+        () => TcpServer(TcpConfig(port: -1, onNewPacket: (_, _) => null)),
         throwsA(isA<ArgumentError>()),
       );
     });
 
     test('Construction validation: port 65535 throws ArgumentError', () {
       expect(
-        () => TcpServer(TcpConfig(port: 65535, onNewPacket: (_, __) => null)),
+        () => TcpServer(TcpConfig(port: 65535, onNewPacket: (_, _) => null)),
         throwsA(isA<ArgumentError>()),
       );
     });
 
     test('Construction validation: port 70000 throws ArgumentError', () {
       expect(
-        () => TcpServer(TcpConfig(port: 70000, onNewPacket: (_, __) => null)),
+        () => TcpServer(TcpConfig(port: 70000, onNewPacket: (_, _) => null)),
         throwsA(isA<ArgumentError>()),
       );
     });
@@ -49,7 +49,7 @@ void main() {
           TcpConfig(
             port: 12345,
             proxyProtocolV2: true,
-            onNewPacket: (_, __) => null,
+            onNewPacket: (_, _) => null,
           ),
         ),
         throwsA(isA<ArgumentError>()),
@@ -136,7 +136,7 @@ void main() {
       final server = TcpServer(
         TcpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
+          onNewPacket: (_, _) => null,
           onDecodeError: (Object err, List<int> data, Socket conn) {
             callbackCalled = true;
             capturedError = err;
@@ -172,7 +172,7 @@ void main() {
       final server = TcpServer(
         TcpConfig(
           port: port,
-          onNewPacket: (_, __) => null,
+          onNewPacket: (_, _) => null,
         ),
       );
 
