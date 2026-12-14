@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.3.2
+
+- Bumped Python dependencies in `python/uv.lock`: `aiohttp` 3.14.4, `cryptography` 50.0.0, `urllib3` 2.8.0, `multidict` 6.9.1, `idna` 3.15 and `certifi` 2026.10.18.
+- Updated the PyPI publishing action `pypa/gh-action-pypi-publish` to 1.14.3.
+
 ## 3.3.1
 
 - Fixed extra-arg colon escaping to also cover the **key**, not just the value. 3.3.0 escaped only values, but a Zigbee entry carries its colons in the key (`{mac}.{expose}`, e.g. `a4:c1:38:5c:02:f6:b4:53.energy`); `:` is now escaped as `___` on both key and value when serializing and reversed on parse, so such keys round-trip intact. Applied across Python, Dart and Go.
