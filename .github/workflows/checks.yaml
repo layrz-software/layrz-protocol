@@ -1,18 +1,28 @@
-name: "Checks"
+name: Checks
 
 on:
   pull_request:
-    branches: [ main, next, development ]
-    types: [ opened, synchronize, reopened ]
+    branches:
+      - main
+      - next
+      - development
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
 
 permissions:
   contents: read
   pull-requests: write
-  checks: write
 
 jobs:
+
   lint-python:
-    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-26.04
+    env:
+      UV_PYTHON: '3.15.3'
     steps:
       - uses: actions/checkout@v7
 
@@ -22,11 +32,12 @@ jobs:
           working-directory: ./python
           run-type-check: true
           run-tests: true
-          coverage-library: 'layrz_protocol'
-          artifact-name: 'python-coverage-${{ github.run_id }}'
-  
+          coverage-library: layrz_protocol
+          artifact-name: python-coverage-${{ github.run_id }}
+
   lint-dart:
-    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
@@ -34,25 +45,29 @@ jobs:
         id: check-dart
         with:
           working-directory: ./dart
-          flutter-version: 3.41.9
+          flutter-version: 3.47.9
           run-checks: true
+          pub-dry-run: true
           run-tests: true
-          artifact-name: 'dart-coverage-${{ github.run_id }}'
+          artifact-name: dart-coverage-${{ github.run_id }}
 
   lint-go:
-    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
+
       - uses: layrz-software/layrz-actions/.github/actions/check-go@v1
         id: check-go
         with:
           working-directory: ./go
-          go-version: '1.26.9'
+          go-version: '1.27.4'
           run-tests: true
-          artifact-name: 'go-coverage-${{ github.run_id }}'
+          artifact-name: go-coverage-${{ github.run_id }}
 
   lint-cpp:
-    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
 
@@ -61,12 +76,12 @@ jobs:
         with:
           working-directory: ./cpp
           run-tests: true
-          artifact-name: 'cpp-coverage-${{ github.run_id }}'
+          artifact-name: cpp-coverage-${{ github.run_id }}
 
-  coverage:
-    needs: [lint-python, lint-go, lint-dart, lint-cpp]
-    if: always() && github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+  coverage-comment:
+    needs: [lint-python, lint-dart, lint-go, lint-cpp]
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.draft == false
+    runs-on: ubuntu-26.04
     steps:
       - name: Download Python coverage artifacts
         uses: actions/download-artifact@v8
@@ -74,17 +89,17 @@ jobs:
           name: python-coverage-${{ github.run_id }}
           path: python-coverage
 
-      - name: Download Go coverage artifacts
-        uses: actions/download-artifact@v8
-        with:
-          name: go-coverage-${{ github.run_id }}
-          path: go-coverage
-
       - name: Download Dart coverage artifacts
         uses: actions/download-artifact@v8
         with:
           name: dart-coverage-${{ github.run_id }}
           path: dart-coverage
+
+      - name: Download Go coverage artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: go-coverage-${{ github.run_id }}
+          path: go-coverage
 
       - name: Download C++ coverage artifacts
         uses: actions/download-artifact@v8
@@ -96,11 +111,11 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           enable-python: true
-          python-coverage-path: python-coverage/lcov.info
-          enable-go: true
-          go-coverage-path: go-coverage/lcov.info
+          python-coverage-path: python-coverage/coverage.json
           enable-dart: true
           dart-coverage-path: dart-coverage/lcov.info
+          enable-go: true
+          go-coverage-path: go-coverage/coverage-summary.txt
           enable-cpp: true
           cpp-coverage-path: cpp-coverage/lcov.info
 
@@ -108,19 +123,21 @@ jobs:
         with:
           enable-python: true
           python-coverage-path: python-coverage/lcov.info
-          enable-go: true
-          go-coverage-path: go-coverage/lcov.info
           enable-dart: true
           dart-coverage-path: dart-coverage/lcov.info
+          enable-go: true
+          go-coverage-path: go-coverage/lcov.info
           enable-cpp: true
           cpp-coverage-path: cpp-coverage/lcov.info
           threshold: '80'
 
   changelog:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    if: github.event.pull_request.draft == false
     steps:
       - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }
+        with:
+          fetch-depth: 0
 
       - uses: layrz-software/layrz-actions/.github/actions/changelog@v1
         with:

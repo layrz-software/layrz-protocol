@@ -1,6 +1,6 @@
 module example
 
-go 1.26.9
+go 1.27.4
 
 replace github.com/goldenm-software/layrz-protocol/go/v3 => ../
 

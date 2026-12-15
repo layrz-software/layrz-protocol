@@ -1,6 +1,6 @@
 module github.com/goldenm-software/layrz-protocol/go/v3
 
-go 1.26.9
+go 1.27.4
 
 require github.com/iancoleman/orderedmap v0.3.0
 
